@@ -24,6 +24,30 @@
           "value": "公式把码族的平均枚举多项式写成精确的有限和。代入公式 (5.3) 的 theta 权重，即可得到模参数为纯虚数时的平均环面配分函数。"
         }
       },
+      "review": {
+        "boundary_cases": "The explicit diagonal condition applies in characteristic two. At c = 0 the matrix and word spaces are singletons and the coordinate product and normalization are one. The canceled right-side terms both equal p.",
+        "correspondence": {
+          "conclusion": "The mean of the specialized full enumerator over every valid B equals the cosine finite sum with a separate zero-word term and the displayed subtraction and normalization.",
+          "correspondence": "Fin c and ZMod p encode the coordinate and alphabet indices. The filtered sum, matrix-vector action, and real cosine with standard representatives preserve the source objects and the exact positive equality.",
+          "definitions": "B is a skew-symmetric matrix with zero diagonal. The code consists of coordinatewise pairs from r and B transposed applied to r, and its specialized full enumerator sums the product of those pair weights over all r.",
+          "hypotheses": "The modulus p is prime, c is natural, and t is a complex-valued even function on the p residue classes. The c = 0 endpoint follows the formal reading recorded in issue #11296.",
+          "reviewer": "site-review-2cEQZ2tD9_bj36I679_dxKExYoxeLuZtxIu0t08nTqc",
+          "scope": "The authors’ conjecture concerns the square-glue B-form ensemble with even product weights. The asymptotic optimal-distance and Narain CFT questions in §§5–6 are separate. The archived reading extends the algebraic identity to length zero.",
+          "source_statement": "The fixed source is arXiv:2206.14825v1, §5, printed p. 19, Eq. (5.5), with the even specialization in Eq. (5.4). The B-form generator and full enumerator are supplied by §§2.3 and 3.1."
+        },
+        "dependencies": "The source comparison uses Eqs. (2.15)–(2.18), (3.1), (5.4), and (5.5), and the archived reading in issue #11296. Target.lean imports Mathlib for matrices, finite sums and products, residue types, and cosine. The proof wrapper cites the separately pinned TrureTuring theorem.",
+        "domains": "Prime p gives ZMod p its field interpretation. The length indexes Fin c, weights land in ℂ, and natural residue values enter the real cosine before it is embedded in ℂ.",
+        "evidence": {
+          "audit_sha256": "4ab41a722de235bf34cd5a9718fb8ec06559d74292228e09bd487db07d7d21f5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0407a38ae1385b5ab41441942c63be3fdb2db5124ec477d222c75af5fb81e015"
+        },
+        "nonvacuity": "Prime moduli exist, constant functions satisfy evenness, and the zero matrix satisfies the matrix constraints for every length. The prime modulus makes both complex normalizing powers nonzero.",
+        "preparer": "site-publication-94eb7f2155e3ba9728ceaafa2a432a54fa6e17bf",
+        "reviewer": "site-review-2cEQZ2tD9_bj36I679_dxKExYoxeLuZtxIu0t08nTqc",
+        "source_sha256": "78ecfa15d73c8198faf799fdb3a53620ccca3ff82de7df4fc7e64617bc70a1c9",
+        "target_digest": "5c62812710fe0fbeb2a4ff4d84dacbc8f50b4b887252dcf6b16ba7f61c4d4aa0"
+      },
       "source": {
         "authors": [
           "Nikolaos Angelinos",
@@ -36,7 +60,7 @@
         "revision": "94eb7f2155e3ba9728ceaafa2a432a54fa6e17bf",
         "sha256": "78ecfa15d73c8198faf799fdb3a53620ccca3ff82de7df4fc7e64617bc70a1c9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5c62812710fe0fbeb2a4ff4d84dacbc8f50b4b887252dcf6b16ba7f61c4d4aa0"
     }
   }

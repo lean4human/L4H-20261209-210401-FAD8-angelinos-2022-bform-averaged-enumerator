@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The binders admit p = 2, c = 0, and the zero function. Lean natural exponentiation gives the factor 1 for exponent zero.",
+      "clause": "prime-length-even-weights",
+      "conclusion": "Every parameter choice satisfying these hypotheses is subject to the exact equality in the target, which is the positive direction of the conjecture.",
+      "definitions": "ZMod p is the residue field at prime p, and the complex-valued function assigns the indexed weight t_a to each residue.",
+      "dependencies": "Primality furnishes the field interpretation and the nonzero modulus instance required by the finite residue sums and the enumerator.",
+      "hypotheses": "The paper specializes the polynomial variables by t_a = t_{-a}. Its variable identity admits complex substitutions, and the frozen target uses the zero-length extension recorded in issue #11296.",
+      "nonvacuity": "Every prime and length admit constant even weights, including constant one, and the all-zero matrix satisfies both matrix constraints.",
+      "quantifiers": "The target universally binds the natural modulus p with a primality instance, the natural length c, and the function t. The evenness premise quantifies over every residue a.",
+      "scope_and_credit": "The authors introduced the specialized polynomial conjecture in the paper. Issue #11296 fixes the complex substitution and nonnegative-length formal reading, and the pinned TrureTuring result uses those binders.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In characteristic two the zero-diagonal condition is substantive and is enforced explicitly. In length zero the unique empty matrix satisfies both conditions.",
+      "clause": "b-form-code",
+      "conclusion": "The filtered matrices are precisely the B-form ensemble. The summand evaluates the code determined by that same matrix through the transposed action.",
+      "definitions": "The code graph pairs r with B transposed applied to r coordinatewise. Projection onto the first vector gives a bijection between word parameters and codewords.",
+      "dependencies": "Equations (2.15)–(2.18) fix the coordinate and generator conventions. Lean uses Matrix.transpose and matrix-vector multiplication on the same residue type.",
+      "hypotheses": "The square gluing lattice has n = m = 0 and k = p. Equations (2.17) and (2.18) give the transpose convention, skew symmetry modulo p, and the zero-diagonal condition.",
+      "nonvacuity": "The zero matrix supplies a valid code, and the first component of each word distinguishes the parameters even when the second component vanishes.",
+      "quantifiers": "The valid-matrix condition is tested over all square matrices on Fin c and requires the diagonal to vanish for every index. The word parameter runs over all vectors r.",
+      "scope_and_credit": "This ensemble is the square-glue B-form subfamily specified by the paper. The pinned module uses the same matrix condition and the same word parameterization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At c = 0, Fin c is empty and there is one input vector. The empty product gives the specialized enumerator value one.",
+      "clause": "specialized-enumerator",
+      "conclusion": "The complex summand in the matrix average equals the full enumerator evaluated at x_ab = t_a t_b, with one term per word.",
+      "definitions": "Equation (3.1) multiplies one alphabet weight per coordinate of each codeword. Equation (5.4) sends the pair weight to the product of the weights of its components.",
+      "dependencies": "The key source clauses are the full enumerator in Eq. (3.1), the substitution in Eq. (5.4), and the code graph determined by the generator.",
+      "hypotheses": "The first block of the generator is the identity, so each codeword has one input vector. The specialization uses the even weights fixed in the outer target.",
+      "nonvacuity": "There is always a zero codeword. Constant weights equal to one make the specialized enumerator equal to the number of codewords.",
+      "quantifiers": "For a fixed valid B, the sum ranges over every r in the c-fold residue space and the product ranges over each code coordinate exactly once.",
+      "scope_and_credit": "Angelinos, Chakraborty and Dymarsky supply the enumerator and specialization. The frozen Lean and TrureTuring versions implement that same evaluation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length zero and length one both give exponent zero and one matrix. Characteristic two retains the same free choices above the diagonal.",
+      "clause": "uniform-matrix-average",
+      "conclusion": "The quotient on the left is the paper’s uniform matrix average with its exact cardinality divisor, and the target equates it to the specified right side.",
+      "definitions": "The strict upper triangular entries can be selected independently. The lower entries are their negatives and the diagonal is forced to zero, so there are p to the power c(c-1)/2 matrices.",
+      "dependencies": "The ensemble description before Eq. (5.3) and the first equality in Eq. (5.5) provide the normalization. The Lean filter and exponent carry it into the same equality.",
+      "hypotheses": "The modulus is prime and positive, and the B-form filter includes skew symmetry and zero diagonal. The weight hypothesis affects each enumerator value.",
+      "nonvacuity": "The zero matrix makes the ensemble nonempty for every admissible p and c, and primality makes the displayed complex divisor nonzero.",
+      "quantifiers": "The matrix sum ranges over the entire finite matrix type with the B-form filter, and each matrix that passes contributes exactly once.",
+      "scope_and_credit": "The authors use the uniform average over the codes parametrized by B. Each code graph determines its matrix, and the upstream claim uses the identical average.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At length zero the first term is one, the outer sum is p, and the subtracted term is p. The power of p in the denominator is one.",
+      "clause": "cosine-identity",
+      "conclusion": "Both sides assert the exact equality in Eq. (5.5). The factor p^c divides the whole corrected numerator, and the exponent c applies inside the sum over k.",
+      "definitions": "The right side adds the separate t_0^(2c) term to a quotient. The numerator is the sum of c-th powers of the cosine double sum minus p times t_0^c times the c-th power of the single weight sum.",
+      "dependencies": "The paper text extraction gives an ambiguous outer upper label p=1. The fixed issue #11296 reading and the surrounding residue notation support the full k range, and the pinned claim writes this as a ZMod p sum.",
+      "hypotheses": "The expression uses the even complex weights of Eq. (5.4) and real cosine values embedded in the complex numbers, with prime p as the modulus.",
+      "nonvacuity": "Both powers of p used as divisors are nonzero, and the residue sum includes k = 0 as discussed immediately after Eq. (5.5).",
+      "quantifiers": "For each prime p, length c, and even t, the outer sum runs over k and the inner double sum over a and b, each ranging over all p residues.",
+      "scope_and_credit": "Equation (5.5) is the original conjecture, which the authors motivate and check for small parameters. The pinned TrureTuring theorem proves the same equality for the whole frozen domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At p = 2 the representative set is exactly zero and one. Any zero index gives a cosine argument zero and a factor one.",
+      "clause": "residue-representatives",
+      "conclusion": "The real cosine factor and its complex weight factors match the innermost sum, and the c-th power is taken after the double sum at fixed k.",
+      "definitions": "Lean uses k.val, a.val, and b.val in a real argument equal to 2π times their integer product divided by p, and coerces the real cosine value into the complex numbers.",
+      "dependencies": "The standard representatives are given in Eq. (2.14) and in the issue #11296 reading. The Lean declaration implements them with ZMod.val.",
+      "hypotheses": "The modulus p is prime. The same complete residue system 0 through p-1 is used for each of the three indices in the fixed reading.",
+      "nonvacuity": "Every residue has a representative, and the all-zero index tuple gives a specified term. Positivity of p makes the real argument well-defined.",
+      "quantifiers": "The target sums k, a, and b as independent elements of ZMod p, with a unique least nonnegative integer representative for each.",
+      "scope_and_credit": "The paper supplies the cosine kernel in Eq. (5.5). The archive records the representative convention and the pinned result carries that convention into Lean.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The coordinate product is the empty product, and every base raised to exponent zero is one, including the complex base zero.",
+      "clause": "zero-length",
+      "conclusion": "The average at length zero is one, and the right side is one because the outer k sum and the correction each equal p, with denominator one.",
+      "definitions": "The zero-length matrix space and vector space each have one element. Lean uses natural subtraction and power, so c(c-1)/2 evaluates to zero there.",
+      "dependencies": "This clause uses the natural-number length binder, finite empty products, natural powers, and the same full residue sums as the positive-length identity.",
+      "hypotheses": "Length zero is the algebraic extension in issue #11296. The paper introduces the construction with positive physical central charge.",
+      "nonvacuity": "The unique empty matrix and unique empty word provide the indexed terms, and constant weights provide examples of the required even functions.",
+      "quantifiers": "The target ranges over all natural lengths, including zero, while retaining the same prime and universally even complex weight function hypotheses.",
+      "scope_and_credit": "The zero-length convention agrees with the preregistered formal reading and with the explicit binders of the fixed TrureTuring theorem.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0407a38ae1385b5ab41441942c63be3fdb2db5124ec477d222c75af5fb81e015",
+  "repository": "lean4human/L4H-20261209-210401-FAD8-angelinos-2022-bform-averaged-enumerator",
+  "reviewer_operation": "site-review-2cEQZ2tD9_bj36I679_dxKExYoxeLuZtxIu0t08nTqc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The two decoded language versions and the frozen manuscript give the same prime and evenness hypotheses, B-form code graph, full enumerator substitution, exact matrix averaging factor, and full cosine identity. The audit anchors the matrix definition to Eqs. (2.15)–(2.18), the sum over words to Eqs. (3.1) and (5.4), and the exact equality to Eq. (5.5). It tracks the complete residue sums through the convention recorded in issue #11296 and accounts for characteristic two and the frozen empty-length extension. The downstream claim matches the pinned TrureTuring definitions and the affirmative theorem statement.",
+  "source_digest": "78ecfa15d73c8198faf799fdb3a53620ccca3ff82de7df4fc7e64617bc70a1c9",
+  "target_id": "proposition"
+}

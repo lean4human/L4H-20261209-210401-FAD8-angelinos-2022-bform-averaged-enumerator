@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $p$ be a prime, $c$ a nonnegative integer, and $t\\colon\\mathbb{F}_p\\to\\mathbb{C}$ an even function, so $t_{-a}=t_a$ for every $a\\in\\mathbb{F}_p$, where $t_a=t(a)$.",
+      "id": "prime-length-even-weights",
+      "lean_fragment": "∀ (p : ℕ) [Fact p.Prime] (c : ℕ) (t : ZMod p → ℂ), (∀ a, t (-a) = t a) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $c\\times c$ matrix $B$ over $\\mathbb{F}_p$ satisfying $B^{\\mathsf T}=-B$ and $B_{ii}=0$ for every $i$, form the code $C(B)=\\{(r,B^{\\mathsf T}r):r\\in\\mathbb{F}_p^c\\}$ over $\\mathbb{F}_p\\times\\mathbb{F}_p$, pairing the two entries at each coordinate.",
+      "id": "b-form-code",
+      "lean_fragment": "abbrev AngelinosBForm.IsBForm {p c : ℕ} (B : Matrix (Fin c) (Fin c) (ZMod p)) : Prop :=\n  Bᵀ = -B ∧ ∀ i, B i i = 0\n\n/-- The full enumerator of the code `{(r, Bᵀ r)}` at `x_{ab} = t_a t_b`. -/\ndef AngelinosBForm.enumerator {p c : ℕ} [NeZero p] (t : ZMod p → ℂ) (B : Matrix (Fin c) (Fin c) (ZMod p)) :\n    ℂ :=\n  ∑ r : Fin c → ZMod p, ∏ i, t (r i) * t ((Bᵀ *ᵥ r) i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The full enumerator evaluated at $x_{ab}=t_a t_b$ is\n$$\nP_{C(B)}(\\{t_a t_b\\})\n=\\sum_{r\\in\\mathbb{F}_p^c}\\prod_{i=1}^c t_{r_i}\\,t_{(B^{\\mathsf T}r)_i}.\n$$",
+      "id": "specialized-enumerator",
+      "lean_fragment": "def AngelinosBForm.enumerator {p c : ℕ} [NeZero p] (t : ZMod p → ℂ) (B : Matrix (Fin c) (Fin c) (ZMod p)) :\n    ℂ :=\n  ∑ r : Fin c → ZMod p, ∏ i, t (r i) * t ((Bᵀ *ᵥ r) i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that the uniform average over the $p^{c(c-1)/2}$ such matrices is given by",
+      "id": "uniform-matrix-average",
+      "lean_fragment": "    (∑ B ∈ (univ : Finset (Matrix (Fin c) (Fin c) (ZMod p))).filter AngelinosBForm.IsBForm, AngelinosBForm.enumerator t B) /\n        (p : ℂ) ^ (c * (c - 1) / 2) =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that the uniform average over the $p^{c(c-1)/2}$ such matrices is given by\n$$\n\\frac{1}{p^{c(c-1)/2}}\\sum_B P_{C(B)}(\\{t_a t_b\\})\n=t_0^{2c}\n+\\frac{\n\\displaystyle\\sum_{k=0}^{p-1}\\left(\\sum_{a=0}^{p-1}\\sum_{b=0}^{p-1}\n\\cos\\!\\left(\\frac{2\\pi kab}{p}\\right)t_a t_b\\right)^{c}\n-p\\,t_0^c\\left(\\displaystyle\\sum_{a=0}^{p-1} t_a\\right)^{c}\n}{p^c}.\n$$",
+      "id": "cosine-identity",
+      "lean_fragment": "      t 0 ^ (2 * c) + ((∑ k : ZMod p, (∑ a : ZMod p, ∑ b : ZMod p,\n        (Real.cos (2 * Real.pi * k.val * a.val * b.val / p) : ℂ) * t a * t b) ^ c) -\n        p * t 0 ^ c * (∑ a, t a) ^ c) / (p : ℂ) ^ c",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The integers $0,\\ldots,p-1$ are the representatives of $\\mathbb{F}_p$ used for $k,a,b$ in the cosine.",
+      "id": "residue-representatives",
+      "lean_fragment": "(∑ k : ZMod p, (∑ a : ZMod p, ∑ b : ZMod p,\n        (Real.cos (2 * Real.pi * k.val * a.val * b.val / p) : ℂ) * t a * t b)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At $c=0$ the product over coordinates is the empty product.",
+      "id": "zero-length",
+      "lean_fragment": "∀ (p : ℕ) [Fact p.Prime] (c : ℕ) (t : ZMod p → ℂ), (∀ a, t (-a) = t a) →\n    (∑ B ∈ (univ : Finset (Matrix (Fin c) (Fin c) (ZMod p))).filter AngelinosBForm.IsBForm, AngelinosBForm.enumerator t B) /\n        (p : ℂ) ^ (c * (c - 1) / 2) =\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-94eb7f2155e3ba9728ceaafa2a432a54fa6e17bf",
+  "reading": {
+    "en": {
+      "contribution": "The target states Eq. (5.5) for all prime moduli, every natural length, and every even complex weight function. It defines the B-form ensemble and its specialized enumerator explicitly and includes the empty-length case.",
+      "credit": "Nikolaos Angelinos, Debarghya Chakraborty, and Anatoly Dymarsky proposed the identity in arXiv:2206.14825v1 on 29 June 2022. The fixed TrureTuring theorem BFormCodeAveragedEnumerator.result supplies the Lean proof of this reading.",
+      "motivation": "The exact ensemble average turns the weighted code count into finite residue sums. With the normalized theta weights from Eq. (5.3), it gives the averaged torus partition function at purely imaginary modulus.",
+      "statement": "Let $p$ be a prime, $c$ a nonnegative integer, and $t\\colon\\mathbb{F}_p\\to\\mathbb{C}$ an even function, so $t_{-a}=t_a$ for every $a\\in\\mathbb{F}_p$, where $t_a=t(a)$.\n\nFor each $c\\times c$ matrix $B$ over $\\mathbb{F}_p$ satisfying $B^{\\mathsf T}=-B$ and $B_{ii}=0$ for every $i$, form the code $C(B)=\\{(r,B^{\\mathsf T}r):r\\in\\mathbb{F}_p^c\\}$ over $\\mathbb{F}_p\\times\\mathbb{F}_p$, pairing the two entries at each coordinate. The full enumerator evaluated at $x_{ab}=t_a t_b$ is\n$$\nP_{C(B)}(\\{t_a t_b\\})\n=\\sum_{r\\in\\mathbb{F}_p^c}\\prod_{i=1}^c t_{r_i}\\,t_{(B^{\\mathsf T}r)_i}.\n$$\n\nShow that the uniform average over the $p^{c(c-1)/2}$ such matrices is given by\n$$\n\\frac{1}{p^{c(c-1)/2}}\\sum_B P_{C(B)}(\\{t_a t_b\\})\n=t_0^{2c}\n+\\frac{\n\\displaystyle\\sum_{k=0}^{p-1}\\left(\\sum_{a=0}^{p-1}\\sum_{b=0}^{p-1}\n\\cos\\!\\left(\\frac{2\\pi kab}{p}\\right)t_a t_b\\right)^{c}\n-p\\,t_0^c\\left(\\displaystyle\\sum_{a=0}^{p-1} t_a\\right)^{c}\n}{p^c}.\n$$\nThe integers $0,\\ldots,p-1$ are the representatives of $\\mathbb{F}_p$ used for $k,a,b$ in the cosine. At $c=0$ the product over coordinates is the empty product.",
+      "title": "Angelinos–Chakraborty–Dymarsky conjecture on the averaged B-form code enumerator"
+    },
+    "zh": {
+      "contribution": "目标明确给出 B 型矩阵和专门化的完全枚举多项式，并陈述任意素数模数、任意非负码长和任意偶复权重下的公式 (5.5)，包括空码长情形。",
+      "credit": "Nikolaos Angelinos、Debarghya Chakraborty 和 Anatoly Dymarsky 于 2022 年 6 月 29 日在 arXiv:2206.14825v1 提出这一恒等式。固定版本的 TrureTuring 声明 BFormCodeAveragedEnumerator.result 给出该读法下的 Lean 证明。",
+      "motivation": "这一恒等式把码族的平均完全枚举多项式写成有限剩余类和。代入公式 (5.3) 的归一化 theta 权重可得模参数为纯虚数时的平均环面配分函数。",
+      "statement": "设 $p$ 为素数，$c$ 为非负整数，$t\\colon\\mathbb{F}_p\\to\\mathbb{C}$ 为偶函数。记 $t_a=t(a)$，则对每个 $a\\in\\mathbb{F}_p$ 都有 $t_{-a}=t_a$。\n\n对 $\\mathbb{F}_p$ 上每个满足 $B^{\\mathsf T}=-B$ 且所有 $B_{ii}=0$ 的 $c\\times c$ 矩阵 $B$，构造码 $C(B)=\\{(r,B^{\\mathsf T}r):r\\in\\mathbb{F}_p^c\\}$。将这两个向量在每个坐标上的分量配成一对，便得到字母表为 $\\mathbb{F}_p\\times\\mathbb{F}_p$ 的码。其完全枚举多项式在 $x_{ab}=t_a t_b$ 处取值为\n$$\nP_{C(B)}(\\{t_a t_b\\})\n=\\sum_{r\\in\\mathbb{F}_p^c}\\prod_{i=1}^c t_{r_i}\\,t_{(B^{\\mathsf T}r)_i}.\n$$\n\n证明对全部 $p^{c(c-1)/2}$ 个这样的矩阵取均匀平均，得到\n$$\n\\frac{1}{p^{c(c-1)/2}}\\sum_B P_{C(B)}(\\{t_a t_b\\})\n=t_0^{2c}\n+\\frac{\n\\displaystyle\\sum_{k=0}^{p-1}\\left(\\sum_{a=0}^{p-1}\\sum_{b=0}^{p-1}\n\\cos\\!\\left(\\frac{2\\pi kab}{p}\\right)t_a t_b\\right)^{c}\n-p\\,t_0^c\\left(\\displaystyle\\sum_{a=0}^{p-1} t_a\\right)^{c}\n}{p^c}.\n$$\n余弦中的 $k,a,b$ 取 $\\mathbb{F}_p$ 中相应元素的整数代表元 $0,\\ldots,p-1$。当 $c=0$ 时，按坐标求积取空积。",
+      "title": "Angelinos–Chakraborty–Dymarsky 的 B 型码平均枚举多项式猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-210401-FAD8-angelinos-2022-bform-averaged-enumerator",
+  "review_scope": {
+    "boundary_cases": "The explicit diagonal condition applies in characteristic two. At c = 0 the matrix and word spaces are singletons and the coordinate product and normalization are one. The canceled right-side terms both equal p.",
+    "correspondence": {
+      "conclusion": "The mean of the specialized full enumerator over every valid B equals the cosine finite sum with a separate zero-word term and the displayed subtraction and normalization.",
+      "correspondence": "Fin c and ZMod p encode the coordinate and alphabet indices. The filtered sum, matrix-vector action, and real cosine with standard representatives preserve the source objects and the exact positive equality.",
+      "definitions": "B is a skew-symmetric matrix with zero diagonal. The code consists of coordinatewise pairs from r and B transposed applied to r, and its specialized full enumerator sums the product of those pair weights over all r.",
+      "hypotheses": "The modulus p is prime, c is natural, and t is a complex-valued even function on the p residue classes. The c = 0 endpoint follows the formal reading recorded in issue #11296.",
+      "reviewer": "site-review-2cEQZ2tD9_bj36I679_dxKExYoxeLuZtxIu0t08nTqc",
+      "scope": "The authors’ conjecture concerns the square-glue B-form ensemble with even product weights. The asymptotic optimal-distance and Narain CFT questions in §§5–6 are separate. The archived reading extends the algebraic identity to length zero.",
+      "source_statement": "The fixed source is arXiv:2206.14825v1, §5, printed p. 19, Eq. (5.5), with the even specialization in Eq. (5.4). The B-form generator and full enumerator are supplied by §§2.3 and 3.1."
+    },
+    "dependencies": "The source comparison uses Eqs. (2.15)–(2.18), (3.1), (5.4), and (5.5), and the archived reading in issue #11296. Target.lean imports Mathlib for matrices, finite sums and products, residue types, and cosine. The proof wrapper cites the separately pinned TrureTuring theorem.",
+    "domains": "Prime p gives ZMod p its field interpretation. The length indexes Fin c, weights land in ℂ, and natural residue values enter the real cosine before it is embedded in ℂ.",
+    "nonvacuity": "Prime moduli exist, constant functions satisfy evenness, and the zero matrix satisfies the matrix constraints for every length. The prime modulus makes both complex normalizing powers nonzero.",
+    "preparer": "site-publication-94eb7f2155e3ba9728ceaafa2a432a54fa6e17bf",
+    "reviewer": "site-review-2cEQZ2tD9_bj36I679_dxKExYoxeLuZtxIu0t08nTqc",
+    "source_sha256": "78ecfa15d73c8198faf799fdb3a53620ccca3ff82de7df4fc7e64617bc70a1c9",
+    "target_digest": "5c62812710fe0fbeb2a4ff4d84dacbc8f50b4b887252dcf6b16ba7f61c4d4aa0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Nikolaos Angelinos",
+      "Debarghya Chakraborty",
+      "Anatoly Dymarsky"
+    ],
+    "locator": "Section 5, printed p. 19 (PDF p. 20), Eq. (5.5) and the paragraph starting “We conjecture the form of corresponding averaged enumerator polynomial”. The specialization is Eq. (5.4).",
+    "path": "README.md",
+    "prior_credit": "Angelinos, Chakraborty and Dymarsky proposed Eq. (5.5) in arXiv:2206.14825v1. The TrureTuring formalization at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 proves the identity for every prime, every nonnegative length and every even complex weight function.",
+    "revision": "94eb7f2155e3ba9728ceaafa2a432a54fa6e17bf",
+    "sha256": "78ecfa15d73c8198faf799fdb3a53620ccca3ff82de7df4fc7e64617bc70a1c9"
+  },
+  "source_digest": "78ecfa15d73c8198faf799fdb3a53620ccca3ff82de7df4fc7e64617bc70a1c9",
+  "sources": {
+    "README.md": {
+      "sha256": "78ecfa15d73c8198faf799fdb3a53620ccca3ff82de7df4fc7e64617bc70a1c9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar\n\nopen Matrix Finset\n\n/-- A generating matrix `(I | Bᵀ)` of a B-form code: `B` is antisymmetric with zero diagonal. -/\nabbrev AngelinosBForm.IsBForm {p c : ℕ} (B : Matrix (Fin c) (Fin c) (ZMod p)) : Prop :=\n  Bᵀ = -B ∧ ∀ i, B i i = 0\n\n/-- The full enumerator of the code `{(r, Bᵀ r)}` at `x_{ab} = t_a t_b`. -/\ndef AngelinosBForm.enumerator {p c : ℕ} [NeZero p] (t : ZMod p → ℂ) (B : Matrix (Fin c) (Fin c) (ZMod p)) :\n    ℂ :=\n  ∑ r : Fin c → ZMod p, ∏ i, t (r i) * t ((Bᵀ *ᵥ r) i)\n\n/-- The averaged enumerator conjecture, arXiv:2206.14825v1, Eq. (5.5). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (p : ℕ) [Fact p.Prime] (c : ℕ) (t : ZMod p → ℂ), (∀ a, t (-a) = t a) →\n    (∑ B ∈ (univ : Finset (Matrix (Fin c) (Fin c) (ZMod p))).filter AngelinosBForm.IsBForm, AngelinosBForm.enumerator t B) /\n        (p : ℂ) ^ (c * (c - 1) / 2) =\n      t 0 ^ (2 * c) + ((∑ k : ZMod p, (∑ a : ZMod p, ∑ b : ZMod p,\n        (Real.cos (2 * Real.pi * k.val * a.val * b.val / p) : ℂ) * t a * t b) ^ c) -\n        p * t 0 ^ c * (∑ a, t a) ^ c) / (p : ℂ) ^ c\n",
+    "state": "preparing",
+    "target_digest": "5c62812710fe0fbeb2a4ff4d84dacbc8f50b4b887252dcf6b16ba7f61c4d4aa0"
+  },
+  "target_id": "proposition"
+}
